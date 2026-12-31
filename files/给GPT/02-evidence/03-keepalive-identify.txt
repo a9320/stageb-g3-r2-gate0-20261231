@@ -1,0 +1,8 @@
+== Gate 0 step 3: identify keepalive (BEFORE stopping Docker Engine) ==
+ts=2026-12-31T22:08:14.193660+08:00
+source: WSL `bench-pilot-disposable` ps -eo pid,ppid,lstart,args
+pid=395 ppid=315 lstart='Thu Dec 31 18:26:02 2026' args='sleep 14400'
+origin: ZCode 主会话 resume_prep.sh（2026-12-31 18:26:03，nohup sleep 14400）— WSL keepalive，防止 WSL 在长操作期间休眠/停止
+auto_restart_docker=no（纯 sleep 进程；非服务/非定时任务/非看门狗/不拉起或重启 docker/containerd）
+action=只记录身份/用途/自动重启行为，未终止、未禁用（Gate 0 规则）
+docker_restart_risk=无 → 可继续 step 4/5
