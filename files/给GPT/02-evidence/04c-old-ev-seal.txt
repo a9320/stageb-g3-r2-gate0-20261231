@@ -1,0 +1,6 @@
+== old run EV budget dir sealed read-only (no modification) ==
+ts=2026-12-31T22:08:23.819963+08:00
+dir=ic27-tmp/g3-20261231/08-budget
+files:
+d3a760a113c1ed9d5b3814671b117e1a709f209a320658f96cf6b4a445733ff7  budget_samples.jsonl  1189830 B
+4f542d0c8d58b92d1639125e316038de1fbe9f6e529fb1394c7cbf806624e9ab  budget_state.json  197 B
