@@ -1,0 +1,20 @@
+== Gate 0 step 4: PID 3404 identity verification (before stop; PID reuse protection) ==
+ts=2026-12-31T22:08:14.947486+08:00
+expected (old EV budget_state.json): pid=3404 proc_start_utc_filetime=134431863096241814
+-- observed --
+ID=3404
+Name=python
+Path=D:\python\python3.12.10\python.exe
+StartTime=2026-12-31T18:25:09.6241814+08:00
+StartFileTimeUtc=134431863096241814
+CmdLine=D:\python\python3.12.10\python.exe "D:\desk-top\NVIDIA DGX Spark黑客松\ic27-tmp\g1-20261230\scripts\g1e_budget_monitor.py" --root E:\bench-pilot-20261227 --interval 5 --log "D:\desk-top\NVIDIA DGX Spark黑客松\ic27-tmp\g3-20261231\08-budget\budget_samples.jsonl" --state "D:\desk-top\NVIDIA DGX Spark黑客松\ic27-tmp\g3-20261231\08-budget\budget_state.json"
+ExecPath=D:\python\python3.12.10\python.exe
+-- checks --
+pid_exists=True
+name_processname='python' ok=True
+executable_path='D:\\python\\python3.12.10\\python.exe' ok=True
+cmdline_has_program=True ok=True
+cmdline_log_old_ev=True ok=True
+cmdline_state_old_ev=True ok=True
+start_filetime='134431863096241814' expected=134431863096241814 ok=True
+ALL_PASS=True
