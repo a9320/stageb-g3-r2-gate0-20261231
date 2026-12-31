@@ -1,0 +1,5 @@
+== Gate 0 step 4: stop old run budget monitor PID 3404 (after identity ALL_PASS=True) ==
+stop_sent_ts=2026-12-31T22:08:21.834362+08:00
+last_state_before_stop={"ts": "2026-12-31T22:08:17.102274+08:00", "pid": 3404, "proc_start_utc_filetime": 134431863096241814, "sample_index": 2604, "status": "OK", "total_allocation_bytes": 3329423176, "files_count": 12}
+last_sample_line={"ts": "2026-12-31T22:08:17.102274+08:00", "pid": 3404, "proc_start_utc_filetime": 134431863096241814, "status": "OK", "hard_cap": 20000000000, "warning": 18000000000, "sample_index": 2604, "total_allocation_bytes": 3329423176, "total_logical_bytes": 3329407185, "files_count": 12, "vhdx": [{"path": "E:\\bench-pilot-20261227\\wsl\\ext4.vhdx", "allocation": 2971664384, "logical": 2971664384}], "erro
+after_stop_check=GONE
