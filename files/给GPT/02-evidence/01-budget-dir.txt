@@ -1,0 +1,4 @@
+== Gate 0 step 1: create & verify new EV budget dir ==
+ts=2026-12-31T22:07:37.385067+08:00
+EV=ic27-tmp/g3-r2-20261231 (created new)
+budget_dir=ic27-tmp/g3-r2-20261231/08-budget (created empty; file_count=0, no old samples)
