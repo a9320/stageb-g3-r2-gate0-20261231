@@ -1,0 +1,54 @@
+== Gate 0 step 5: old Docker Engine stop + mask + safe drop-in deletion ==
+2026-12-31T22:08:44+08:00
+-- before: docker.service Environment --
+Environment=HTTP_PROXY=http://127.0.0.1:18080 HTTPS_PROXY=http://127.0.0.1:18080 NO_PROXY=localhost,127.0.0.1
+-- stop --
+stop_rc=0
+-- is-active --
+inactive
+inactive
+inactive
+-- mask --
+Created symlink /etc/systemd/system/docker.service → /dev/null.
+Created symlink /etc/systemd/system/docker.socket → /dev/null.
+Created symlink /etc/systemd/system/containerd.service → /dev/null.
+mask_rc=0
+-- is-enabled --
+masked
+masked
+masked
+-- drop-in pre-delete identity check (GPT110 P0-3) --
+is_regular_file=yes
+-rw-r--r-- 1 root root 150 Dec 31 15:03 /etc/systemd/system/docker.service.d/10-g3-proxy.conf
+sha256=95660f16e1d49cf1be685c87198b9f61865d12694ac04c4fbf0d9c00583f9da7
+size=150
+--- content ---
+[Service]
+Environment="HTTP_PROXY=http://127.0.0.1:18080"
+Environment="HTTPS_PROXY=http://127.0.0.1:18080"
+Environment="NO_PROXY=localhost,127.0.0.1"
+--- end content ---
+checks: sha_ok=yes size_ok=yes content_ok=yes source_ok=yes
+dropin_deleted=yes
+dropin_dir_removed=yes
+-- daemon-reload --
+daemon_reload_rc=0
+-- after: drop-in dir/state --
+ls: cannot access '/etc/systemd/system/docker.service.d': No such file or directory
+dropin_exists_after=no dir_exists_after=no
+-- G1 baseline (old run S00 record): dir before = absent; PRE_EXISTING=no; no dropin --
+baseline_compare=MATCH_G1_BASELINE_dir_absent
+-- processes after stop --
+none
+-- docker info after stop (expect failure) --
+docker_info_rc=1
+Client: Docker Engine - Community
+ Version:    29.10.2
+ Context:    default
+ Debug Mode: false
+ Plugins:
+-- is-active final --
+inactive
+inactive
+inactive
+== step 5 done ==
